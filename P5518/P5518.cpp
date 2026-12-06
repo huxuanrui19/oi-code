@@ -4,7 +4,10 @@ typedef long long ll;
 const int N=1e5+10;
 const ll inf=1e18;
 ll mod;
-ll cnt,pri[N],vis[N],mu[N],f[N],fprod[N],finv[N];
+ll cnt,pri[N],vis[N],mu[N],f[N],fprod[N],finv[N],g[N],gprod[N],ginv[N];
+inline ll sum1(ll n,ll p){
+    return n*(n+1)/2%p;
+}
 ll qp(ll n,ll k){
     ll sum=1;
     while(k){
@@ -14,11 +17,14 @@ ll qp(ll n,ll k){
     }
     return sum;
 }
-ll fac[N],invi[N];
+ll fac[N],invi[N],pw[N],pwprod[N];
 void init(){
-    //getfac and invi
+    //getfac and invi and pw(prod)
     fac[0]=1;for(int i=1;i<N;i++) fac[i]=fac[i-1]*i%mod;
     invi[1]=1;for(int i=2;i<N;i++) invi[i]=(-invi[mod%i]*(mod/i)%mod+mod)%mod;
+    for(int i=1;i<N;i++) pw[i]=qp(i,i);
+    pwprod[1]=pw[1];
+    for(int i=2;i<N;i++) pwprod[i]=pwprod[i-1]*pw[i]%mod;
     //getmu
     vis[1]=mu[1]=1;
     for(int i=2;i<N;i++){
@@ -27,7 +33,7 @@ void init(){
             mu[i]=mod-1;
         }
         for(int j=1;j<=cnt&&i*pri[j]<N;j++){
-            vis[i*pri[j]]=0;
+            vis[i*pri[j]]=1;
             if(i%pri[j]==0){
                 mu[i*pri[j]]=0;
                 break;
@@ -48,6 +54,12 @@ void init(){
     for(int i=1;i<N;i++) fprod[i]=(fprod[i-1]*f[i])%mod;
     finv[N-1]=qp(fprod[N-1],mod-2);
     for(int i=N-2;i>=0;i--) finv[i]=(finv[i+1]*f[i+1])%mod;
+    for(ll i=1;i<N;i++) g[i]=qp(f[i],i*i%(mod-1));
+    gprod[0]=1;
+    for(int i=1;i<N;i++) gprod[i]=gprod[i-1]*g[i]%mod;
+    ginv[N-1]=qp(gprod[N-1],mod-2);
+    for(int i=N-2;i>=0;i--) ginv[i]=ginv[i+1]*g[i+1]%mod;
+    //
 }
 inline ll getprod1(ll a,ll b,ll c){
     return qp(fac[a],(b*c)%(mod-1));
@@ -56,9 +68,32 @@ inline ll getgcd1(ll a,ll b,ll c){
     ll ans=1,up=min(a,b);
     for(ll l=1,r;l<=up;l=r+1){
         r=min(a/(a/l),b/(b/l));
-        ans=ans*qp((fprod[r]*finv[l-1])%mod,a/l*b/l)%mod;
+        ans=ans*qp((fprod[r]*finv[l-1])%mod,(a/l)*(b/l)%(mod-1))%mod;
     }
     return qp(ans,c);
+}
+inline ll solve1(ll a,ll b,ll c){
+    ll ans0=1;
+    ans0=ans0*getprod1(a,b,c)%mod*getprod1(b,a,c)%mod;
+    ans0=ans0*qp(getgcd1(a,b,c),mod-2)%mod*qp(getgcd1(a,c,b),mod-2)%mod;
+    return ans0;
+}
+inline ll getprod2(ll a,ll b,ll c){
+    return qp(pwprod[a],sum1(b,mod-1)*sum1(c,mod-1)%(mod-1));
+}
+inline ll getgcd2(ll a,ll b,ll c){
+    ll ans=1,up=min(a,b);
+    for(ll l=1,r;l<=up;l=r+1){
+        r=min(a/(a/l),b/(b/l));
+        ans=ans*qp((gprod[r]*ginv[l-1]%mod)%mod,sum1(a/l,mod-1)*sum1(b/l,mod-1)%(mod-1))%mod;
+    }
+    return qp(ans,sum1(c,mod-1));
+}
+inline ll solve2(ll a,ll b,ll c){
+    ll ans0=1;
+    ans0=ans0*getprod2(a,b,c)%mod*getprod2(b,a,c)%mod;
+    ans0=ans0*qp(getgcd2(a,b,c),mod-2)%mod*qp(getgcd2(a,c,b),mod-2)%mod;
+    return ans0;
 }
 int main(){
     //freopen(".in","r",stdin);
@@ -70,10 +105,7 @@ int main(){
     while(t--){
         ll a,b,c;
         cin>>a>>b>>c;
-        ll ans=1;
-        ans=ans*getprod1(a,b,c)%mod*getprod1(b,a,c)%mod;
-        ans=ans*qp(getgcd1(a,b,c),mod-2)%mod*qp(getgcd1(a,c,b),mod-2)%mod;
-        cout<<ans<<" 1 1 "<<"\n";
+        cout<<solve1(a,b,c)<<" "<<solve2(a,b,c)<<" 1 "<<"\n";
     }
     return 0;
 }
