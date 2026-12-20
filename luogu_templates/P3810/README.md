@@ -8,7 +8,7 @@
 
 [在 Obsidian 打开完整笔记](obsidian://open?vault=Obsidian%20Vault&file=OI%2F07%20General%20Techniques%2Fluogu%20P3810)
 
-[在本机打开 Markdown 文件](</Users/jerry/Documents/Obsidian Vault/OI/07 General Techniques/luogu P3810.md>)
+[在 GitHub 阅读题解](https://github.com/huxuanrui19/OI-Notes/blob/main/07%20General%20Techniques/luogu%20P3810.md)
 
 笔记包含题意、算法介绍、解题步骤、正确性说明、例子、复杂度，以及相关题目和算法链接。
 

@@ -8,7 +8,7 @@
 
 [在 Obsidian 打开完整笔记](obsidian://open?vault=Obsidian%20Vault&file=OI%2F01%20Graph%20Theory%2Fluogu%20P1656)
 
-[在本机打开 Markdown 文件](</Users/jerry/Documents/Obsidian Vault/OI/01 Graph Theory/luogu P1656.md>)
+[在 GitHub 阅读题解](https://github.com/huxuanrui19/OI-Notes/blob/main/01%20Graph%20Theory/luogu%20P1656.md)
 
 笔记包含题意、算法介绍、解题步骤、正确性说明、例子、复杂度，以及相关题目和算法链接。
 

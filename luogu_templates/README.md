@@ -8,11 +8,11 @@
 
 [在 Obsidian 打开题解总索引](obsidian://open?vault=Obsidian%20Vault&file=OI%2F07%20General%20Techniques%2FLuogu%20Template%20Problems)
 
-[在本机打开总索引 Markdown](</Users/jerry/Documents/Obsidian Vault/OI/07 General Techniques/Luogu Template Problems.md>)
+[在 GitHub 阅读题解总索引](https://github.com/huxuanrui19/OI-Notes/blob/main/07%20General%20Techniques/Luogu%20Template%20Problems.md)
 
 ## 导航说明
 
-下表的“目录与源码”使用简单的相对路径进入各题 README，再点击对应源码。每题 README 同时提供 Obsidian 题解入口与本机 Markdown 入口；文件名含空格、括号、方括号的源码链接使用合法 Markdown 路径。Obsidian 和本机链接需要这台电脑上的笔记库。
+下表的“目录与源码”使用简单的相对路径进入各题 README，再点击对应源码。每题 README 同时提供 Obsidian 和 GitHub 两种题解入口；文件名含空格、括号、方括号的源码链接使用合法 Markdown 路径。Obsidian 链接需要本地笔记库，在线阅读请使用 GitHub 链接。
 
 ## 全部题目
 

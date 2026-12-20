@@ -10,7 +10,7 @@ struct node{
     }
 }b[N];
 int main(){
-    //freopen("/Users/jerry/code_cpp_hxr/oi-code/P12763/ex/tom3ocen.in","r",stdin);
+    //freopen("ex/tom3ocen.in","r",stdin);
     //freopen(".out","w",stdout);
     ios::sync_with_stdio(0);cin.tie(0);cout.tie(0);
     cin>>n>>s;
