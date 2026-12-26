@@ -106,17 +106,13 @@ inline ll solve2(ll a,ll b,ll c){
     ans0=ans0*qp(getgcd2(a,b,c),mod-2)%mod*qp(getgcd2(a,c,b),mod-2)%mod;
     return ans0;
 }
-inline ll getprod3(ll a,ll b,ll c){
-    ll ans=1,up=min(min(a,b),c);
-    for(ll l=1,r;l<=a;l=r+1){
-        r=min(a/(a/l),b/(b/l),c/(c/l));
-        ll now=qp(hprod[r]*hinv[l-1]%mod,(a/l))*qp(fac[a/l],(sumphi[r]-sumphi[l-1]+mod-1)%(mod-1))%mod;
-        ans=ans*qp(now,(b/l)*(c/l)%(mod-1))%mod;
+inline ll solve3(ll a,ll b,ll c){
+    ll ans=1;
+    for(ll l=1,r;l<=min(a,min(b,c));l=r+1){
+        r=min(a/(a/l),min(b/(b/l),c/(c/l)));
+        ans=ans*qp(solve1(a/l,b/l,c/l),(sumphi[r]-sumphi[l-1]+mod-1)%(mod-1))%mod;
     }
     return ans;
-}
-inline ll getgcd3(ll a,ll b,ll c){
-    //
 }
 int main(){
     //freopen(".in","r",stdin);
@@ -128,7 +124,7 @@ int main(){
     while(t--){
         ll a,b,c;
         cin>>a>>b>>c;
-        cout<<solve1(a,b,c)<<" "<<solve2(a,b,c)<<" 1 "<<"\n";
+        cout<<solve1(a,b,c)<<" "<<solve2(a,b,c)<<" "<<solve3(a,b,c)<<"\n";
     }
     return 0;
 }
